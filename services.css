@@ -1,0 +1,197 @@
+/* The drawings stay in the existing staggered grid; the detail rail belongs to each aperture. */
+.service-grid .service {
+  --cut: clamp(.85rem, 1.9vw, 1.7rem);
+  --datum: #687956;
+  --glint-angle: 96deg;
+  position: relative;
+  min-inline-size: 0;
+}
+.service-grid #gates { --datum: #66766c; --glint-angle: 172deg; }
+.service-grid #canopies { --datum: #7b7858; --glint-angle: 138deg; }
+.service-grid .service-media {
+  position: relative;
+  isolation: isolate;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.service-image-plane, .service-glint, .service-media::after { position: absolute; pointer-events: none; }
+.service-image-plane { inset: 0; }
+.service-image-plane img { width: 100%; }
+.service-glint {
+  inset: -28%;
+  opacity: 0;
+  background: linear-gradient(var(--glint-angle), transparent 32%, #e0ebaa20 43%, #fcfae89c 49%, #fffdf030 53%, transparent 62%);
+}
+.service-media::after {
+  content: '';
+  inset: .6rem;
+  opacity: .64;
+  background:
+    linear-gradient(#fffdf0, #fffdf0) left top / 1.25rem 1px no-repeat,
+    linear-gradient(#fffdf0, #fffdf0) left top / 1px 1.25rem no-repeat,
+    linear-gradient(#fffdf0, #fffdf0) right bottom / 1.25rem 1px no-repeat,
+    linear-gradient(#fffdf0, #fffdf0) right bottom / 1px 1.25rem no-repeat;
+}
+.service-grid .service-copy {
+  position: static;
+  column-gap: .8rem;
+  row-gap: .5rem;
+  padding-block-start: .85rem;
+}
+.service-copy .service-annotation {
+  display: flex;
+  max-inline-size: none;
+  align-items: center;
+  gap: .65rem;
+  font-size: .8125rem;
+  font-weight: 600;
+}
+.service-annotation::before, .service-annotation::after { content: ''; background: var(--datum); }
+.service-annotation::before { inline-size: .42rem; block-size: .42rem; flex: none; }
+.service-annotation::after { block-size: 1px; flex: 1; opacity: .42; transform-origin: left center; }
+.service-grid .circle-link { position: relative; z-index: 3; }
+.service-grid .service:focus-within .service-annotation::after { opacity: .9; }
+.service-open {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--datum);
+  text-underline-offset: .28em;
+}
+.service-open .icon { inline-size: .9rem; block-size: .9rem; }
+.service-open::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.service-open:focus-visible { outline: none; }
+.service-open:focus-visible::after { outline: 2px solid var(--datum); outline-offset: .35rem; }
+
+@media (hover: hover) and (pointer: fine) {
+  .service-grid .service:hover .service-glint { opacity: .66; }
+  .service-grid .service:hover .service-media::after, .service-grid .service:hover .service-annotation::after { opacity: 1; }
+  .service-grid:has(.service:hover) .service:not(:hover):not(:focus-within) .service-annotation::after { opacity: .18; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .service-image-plane { transition: translate 180ms var(--ease-out); }
+  .service-glint { transition: translate 220ms var(--ease-out), opacity 200ms ease; }
+  .service-media::after { transition: opacity 200ms ease; }
+  .service-annotation::after { transition: opacity 200ms ease, transform 240ms var(--ease-out); }
+  .service-grid:has(.service:hover) .service:not(:hover):not(:focus-within) .service-annotation::after { transform: scaleX(.74); }
+  .service-copy h3, .service-open .icon { transition: transform 220ms var(--ease-out); }
+  .service-grid .service:hover .service-media img { transform: scale(1.065); }
+  .service:hover .service-copy h3 { transform: translateX(.18rem); }
+  .service:hover .service-open .icon { transform: translate(.14rem, -.14rem); }
+}
+
+/* Native dialog: the photograph and drawing share one side of an editorial spread. */
+.service-modal-open { overflow: hidden; }
+.service-modal-open body {
+  position: fixed;
+  inset: var(--service-scroll-top) var(--service-scroll-gutter) auto 0;
+  overflow: hidden;
+}
+.service-dialog {
+  position: fixed;
+  inset: 0;
+  inline-size: min(68rem, calc(100% - var(--gutter) * 2));
+  max-inline-size: none;
+  max-block-size: calc(100% - 2rem);
+  max-block-size: calc(100dvb - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem #1c211a44;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.service-dialog::backdrop { background: #252b23bf; backdrop-filter: blur(5px); }
+.dossier-chrome { position: sticky; z-index: 2; inset-block-start: 0; block-size: 0; }
+.dossier-close {
+  position: absolute;
+  inset: .85rem .85rem auto auto;
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 1px solid #a7ad9b;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+}
+.dossier-close:focus-visible { outline-offset: 2px; box-shadow: 0 0 0 5px var(--paper); }
+.dossier-close:hover { background: var(--accent); }
+.service-dossier { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.dossier-visual { display: grid; min-inline-size: 0; grid-template-rows: minmax(0, 1fr) auto; background: var(--ink); color: var(--paper); }
+.dossier-photo { position: relative; min-block-size: 22rem; overflow: hidden; background: #394437; }
+.dossier-photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.dossier-photo[data-sketch] img { object-fit: contain; }
+.dossier-caption {
+  display: flex;
+  gap: .9rem;
+  align-items: center;
+  padding: .7rem clamp(.9rem, 2.1vw, 1.45rem);
+  font-size: .875rem;
+  line-height: 1.35;
+}
+.dossier-caption small { display: block; margin-block-start: .2rem; color: #d4dac7; font-size: .75rem; }
+.dossier-photo[data-sketch] + .dossier-caption small { display: none; }
+.dossier-sketch { flex: 0 0 4.25rem; border: 1px solid #66715e; }
+.dossier-view-photo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.75rem;
+  block-size: 2.75rem;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 1px solid #66715e;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.dossier-view-photo:focus-visible { outline-color: var(--accent); }
+
+.dossier-copy { min-inline-size: 0; padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.55rem, 4.2vw, 3.6rem) clamp(1.6rem, 3.8vw, 3.2rem); }
+.dossier-label { display: flex; align-items: center; gap: .65rem; margin-block-end: .7rem; }
+.dossier-label::before { content: ''; inline-size: .45rem; block-size: .45rem; background: #687956; }
+.dossier-copy h2 { font-size: clamp(2.55rem, 5vw, 4.6rem); }
+.dossier-summary, .dossier-intro { margin-block-start: .75rem; color: var(--muted); }
+.dossier-specs { margin-block: clamp(1.15rem, 3vw, 2rem); }
+.dossier-specs > div { border-block-start: 1px solid var(--line); padding-block: .6rem; }
+.dossier-specs > div:last-child { border-block-end: 1px solid var(--line); }
+.dossier-specs dt { font-size: .875rem; font-weight: 700; }
+.dossier-specs dd { margin-block-start: .12rem; color: var(--muted); font-size: .875rem; }
+
+@media (max-width: 47rem) {
+  .service-dossier { grid-template-columns: minmax(0, 1fr); }
+  .dossier-photo { min-block-size: 0; aspect-ratio: 1.8; }
+  .dossier-copy { padding-block-start: 1.55rem; }
+}
+@media (max-width: 28rem) {
+  .service-dialog { inline-size: calc(100% - 1.25rem); max-block-size: calc(100dvb - 1.25rem); }
+  .dossier-caption { font-size: .8rem; }
+  .dossier-cta { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .service-dialog[open] {
+    opacity: 0;
+    transform: translateY(.7rem) scale(.976);
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+  }
+  .service-dialog[open]::backdrop { opacity: 0; transition: opacity 220ms var(--ease-out); }
+  .service-dialog[data-visible][open] { opacity: 1; transform: none; transition-duration: 320ms; }
+  .service-dialog[data-visible][open]::backdrop { opacity: 1; transition-duration: 320ms; }
+  .dossier-photo img { opacity: .45; transform: scale(1.06); transition: opacity 360ms var(--ease-out), transform 460ms var(--ease-out); }
+  .service-dialog[data-visible] .dossier-photo img { opacity: 1; transform: none; transition-delay: 55ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-grid .service:hover .service-glint { opacity: 0; }
+}

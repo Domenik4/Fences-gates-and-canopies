@@ -1,0 +1,19 @@
+::highlight(setline-pressure) { color: transparent; text-shadow: none; }
+
+.pressure-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.pressure-glyph {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  inline-size: max-content;
+  white-space: pre;
+  line-height: normal;
+  transform-origin: 0 0;
+}

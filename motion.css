@@ -1,0 +1,61 @@
+/* Light sits on its own plane; the architectural frames and their captions do not move with it. */
+.hero-atmosphere {
+  background:
+    radial-gradient(ellipse 40% 66% at 84% 66%, #b1bca67d, transparent 100%),
+    linear-gradient(151deg, transparent 45%, #e2e5d9b3 76%, #f7f6ef00 94%);
+}
+.hero-atmosphere .motion-sweep {
+  inset: -30% -28% -36% 19%;
+  background: linear-gradient(151deg, transparent 26%, #e6e9dc 39%, #fffdf3 48%, #d1d9c1 53%, transparent 69%);
+  opacity: .8;
+}
+.hero-aperture { isolation: isolate; }
+.hero-reflection {
+  position: absolute;
+  z-index: 1;
+  inset: -36%;
+  pointer-events: none;
+  transform: rotate(-29deg);
+  background:
+    radial-gradient(ellipse 42% 6% at 61% 48%, #fff5d341, transparent),
+    radial-gradient(ellipse 46% 17% at 58% 44%, #fff5d32e, transparent),
+    radial-gradient(ellipse 55% 32% at 56% 44%, #f4e9bf20, transparent);
+}
+.hero-aperture .motion-field { z-index: 2; }
+.hero-frame-marks { z-index: 3; }
+
+.motion-field, .motion-plane, .motion-sweep { position: absolute; pointer-events: none; }
+.motion-field { inset: 0; display: block; width: 100%; height: 100%; }
+.motion-plane { inset: 0; overflow: hidden; z-index: -1; }
+.motion-sweep { inset: 0; }
+
+:is(.service-rail, .approach, .process, .contact, .site-footer) { position: relative; isolation: isolate; }
+:is(.service-rail, .approach, .site-footer) .motion-sweep {
+  inset: -7rem -24% 0;
+  background:
+    radial-gradient(ellipse 38% 11rem at 62% 7rem, #e0ebaa29, transparent),
+    linear-gradient(90deg, transparent 10%, #dce5b05c 55%, transparent 92%) 0 7rem / 100% 1px no-repeat;
+}
+.approach .motion-sweep {
+  inset-block-end: -7rem;
+  background:
+    radial-gradient(ellipse 35% 60% at 72% 46%, #a0b38b36, transparent),
+    linear-gradient(135deg, transparent 38%, #788b682e 52%, transparent 68%),
+    linear-gradient(90deg, transparent, #e0ebaa57 55%, transparent) 0 7rem / 100% 1px no-repeat;
+}
+:is(.process, .contact) .motion-sweep {
+  inset: -7rem -25% 0;
+  background:
+    radial-gradient(ellipse 44% 15rem at 45% 7rem, #fffdf3b0, transparent),
+    linear-gradient(90deg, transparent, #7e8a5444 52%, transparent) 0 7rem / 100% 1px no-repeat;
+}
+.motion-plane .motion-field { z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Overscan leaves safe room to move the photograph inside its fixed aperture. */
+  .motion-active .hero-image { scale: 1.095; }
+  .motion-active :is(.service, .project) .media img { scale: 1.105; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-field, .motion-plane, .motion-sweep { display: none; }
+}
